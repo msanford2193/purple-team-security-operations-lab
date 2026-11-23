@@ -118,3 +118,29 @@ The findings from this phase guided Phase 2, where Nessus Essentials was used to
 ## Disclaimer
 
 This assessment was conducted for educational purposes in a controlled lab environment using a deliberately vulnerable target system. All testing was performed against systems designated for authorized security testing.
+
+## 9. Assessment Evidence
+
+The following screenshots document the network connectivity test, initial Nmap port scan, and service/version detection performed during Phase 1.
+
+### Figure 1 — Network Connectivity Test
+
+Verified connectivity between Kali Linux and the Metasploitable target using ICMP ping.
+
+![Network Connectivity Test](03-network-connectivity-test.png)
+
+### Figure 2 — Initial Nmap Port Scan
+
+The initial scan identifies exposed TCP ports on the target system. The scan identified 23 open TCP ports.
+
+![Initial Nmap Port Scan - Part 1](04a-nmap-basic-port-scan-part1.png)
+
+![Initial Nmap Port Scan - Part 2](04b-nmap-basic-port-scan-part2.png)
+
+### Figure 3 — Nmap Service and Version Detection
+
+Service and version detection identifies exposed network services, software versions, and the root-level bindshell on TCP port 1524.
+
+![Nmap Service and Version Detection - Part 1](05a-nmap-service-version-detection-%20part1.png)
+
+![Nmap Service and Version Detection - Part 2](05b-nmap-service-version-detection-part2.png)
