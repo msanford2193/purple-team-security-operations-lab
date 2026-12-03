@@ -1,6 +1,7 @@
 # Purple Team Security Operations Playbook
 
 ## Network Assessment, Vulnerability Management, and Threat Detection
+![Purple Team Security Operations Playbook](images/purple-team-security-operations-banner.png)
 
 ## Project Overview
 
