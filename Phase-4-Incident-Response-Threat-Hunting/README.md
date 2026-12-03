@@ -86,4 +86,65 @@ This investigation was conducted for educational purposes in a controlled lab en
 
 ## 9. Assessment Evidence
 
-Screenshots documenting the Splunk investigation, incident timeline, and MITRE ATT&CK analysis will be included in this section.
+The following screenshots document the Splunk investigation, incident timeline, and analysis of suspicious authentication and command activity identified in the Linux authentication logs.
+
+### Figure 4.1 — Incident Timeline
+
+The Splunk search reconstructed the sequence of suspicious activity, including failed SSH authentication attempts, successful remote access, privileged command activity, a file download, and a subsequent permission change.
+
+![Incident Timeline](10-phase4-incident-timeline.png)
+
+**SPL Search:**
+
+```spl
+index=linux_auth_logs source="authlog_suspicious.log"
+("198.51.100.12" OR "backup" OR "payload.sh")
+| sort 0 _time
+| table _time host source _raw
+```
+
+### Figure 4.2 — SSH Failed Authentication Analysis
+
+Splunk identified 22 failed password or invalid username events originating from two source IP addresses: `198.51.100.26` and `198.51.100.12`.
+
+![SSH Failed Authentication Analysis](11-phase4-failed-ssh-authentication.png)
+
+**SPL Search:**
+
+```spl
+index=linux_auth_logs source="authlog_suspicious.log"
+("Failed password" OR "Invalid user")
+| rex field=_raw "from (?<src_ip>\d{1,3}(?:\.\d{1,3}){3})"
+| stats count AS failed_attempts BY src_ip
+| sort - failed_attempts
+```
+
+### Figure 4.3 — Successful SSH Login Analysis
+
+The investigation identified one successful SSH login to the `backup` account from source IP address `198.51.100.12`.
+
+![Successful SSH Login Analysis](12-phase4-successful-ssh-login.png)
+
+**SPL Search:**
+
+```spl
+index=linux_auth_logs source="authlog_suspicious.log"
+"Accepted password"
+| rex field=_raw "Accepted password for (?<username>\S+) from (?<src_ip>\d{1,3}(?:\.\d{1,3}){3})"
+| stats count AS successful_logins values(username) AS accounts BY src_ip
+```
+
+### Figure 4.4 — Suspicious Command Activity: Payload File Permissions
+
+Splunk identified a privileged command changing the permissions of `payload.sh` using `chmod 755`. The command was executed through `sudo` with root privileges. This activity indicated potential payload staging and warranted further investigation. The available authentication logs did not confirm that the script was executed.
+
+![Payload File Permission Change](13-phase4-payload-permission-change.png)
+
+**SPL Search:**
+
+```spl
+index=linux_auth_logs source="authlog_suspicious.log"
+| search _raw="*/tmp/payload.sh*" OR _raw="*bash -c*" OR _raw="*sh -c*"
+| table _time host _raw
+| sort 0 _time
+```
