@@ -61,7 +61,15 @@ This approach connects offensive security assessment with defensive monitoring a
 
 ## Repository Contents
 
-Detailed documentation for each project phase will include:
+Explore the documentation and evidence for each project phase:
+
+- [Phase 1 — Network Security Assessment](Phase-1-Network-Security-Assessment/)
+- [Phase 2 — Vulnerability Assessment](Phase-2-Vulnerability-Assessment/)
+- [Phase 3 — SIEM and Log Analysis](Phase-3-SIEM-Log-Analysis/)
+- [Phase 4 — Incident Response and Threat Hunting](Phase-4-Incident-Response-Threat-Hunting/)
+- [Phase 5 — Security Hardening and Validation](Phase-5-Security-Hardening-Validation/)
+
+Each project phase folder contains:
 
 - Objectives and assessment procedures.
 - Tools and commands used.
