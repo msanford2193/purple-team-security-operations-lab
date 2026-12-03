@@ -106,7 +106,7 @@ The scan reported TCP port 1524 as **closed**, confirming that the bindshell was
 
 ### Step 4.5 — Verify Remaining Network Services
 
-After confirming that TCP port 1524 was closed, a full Nmap scan was performed from Kali Linux to verify that the target remained accessible and that other previously identified services were still open.
+After confirming that TCP port 1524 was closed, a full Nmap scan was performed from Kali Linux to verify that the target remained accessible and that other previously identified open services remained open.
 
 **Kali Linux Command:**
 
@@ -117,3 +117,22 @@ sudo nmap -sV 10.0.2.8
 The scan identified 22 open TCP ports, compared with the original 23 open ports identified during Phase 1. The target remained reachable, and the other previously identified services remained available.
 
 ![Full Network Scan After Remediation](30-phase5-full-nmap-post-remediation.png)
+
+## 5. Results and Findings
+
+The remediation successfully disabled the exposed root-level bindshell on TCP port 1524.
+
+**Key Results:**
+- The vulnerable `ingreslock` entry was commented out in `/etc/inetd.conf`.
+- Local verification confirmed that port 1524 was no longer listening.
+- Remote Nmap scanning confirmed that port 1524 was closed.
+- The full network scan identified 22 remaining open TCP ports, compared with 23 before remediation.
+- The target remained reachable, and the other previously identified open services remained open.
+
+The results confirmed that the targeted remediation was successful. Additional security hardening is still needed to address the remaining exposed services.
+
+## 6. Conclusion
+
+Phase 5 demonstrated the importance of applying targeted security improvements and validating the results. The exposed root-level bindshell was successfully disabled, and local and remote testing confirmed that TCP port 1524 was no longer accessible.
+
+The final scan verified that the target remained reachable while the number of open TCP ports decreased from 23 to 22. This completed the remediation and validation phase of the Purple Team Security Operations Playbook.
